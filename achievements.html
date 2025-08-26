@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billie Eilish - Achievements</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("albums/backk.jpg") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+   
+    header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo {
+      font-size: 60px;
+      font-weight: bold;
+      color: white;
+    }
+
+    
+    table.menu {
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      border-collapse: collapse;
+    }
+
+    table.menu td {
+      padding: 0 15px;
+      border: none;
+      background: transparent;
+    }
+
+    table.menu a {
+      color: white; 
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+
+    table.menu a:hover {
+      opacity: 0.7;
+    }
+
+    table.menu a:active {
+      opacity: 0.4;
+    }
+
+    
+    .achievements {
+      text-align: center;
+      padding: 40px;
+      background-color: rgba(0, 0, 0, 0.6);
+      margin: 40px;
+      border-radius: 10px;
+    }
+
+    .achievements h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .achievements p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .achievements div {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .award-img {
+      width: 350px;
+      height: auto;
+      border-radius: 10px;
+      margin: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .award-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      background-color: rgba(44, 62, 80, 0.9);
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      color: #fff;
+    }
+    .dropdown {
+  position: relative;
+}
+
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; 
+  right: 0;  
+  background-color: #111;
+  min-width: 120px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.dropdown-content a:hover {
+  background-color: #333;
+}
+
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+
+.menu i {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+  </style>
+  <link rel="stylesheet" href="css/all.css">
+</head>
+<body>
+
+  
+  <header>
+     <script>
+  if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href = "login.html";
+  }
+</script>
+    <div class="logo">Billie Eilish</div>
+    <table class="menu">
+      <tr>
+        <td><a href="index.html">Home</a></td>
+        <td><a href="ABOUT.html">About</a></td>
+        <td><a href="test table.html">Albums</a></td>
+        <td><a href="achievements.html">Achievements</a></td>
+        <td><a href="login.html">Login/Register</a></td>
+        
+        <td class="dropdown">
+            <a href=""> <i class="fa-regular fa-circle-user"></i></a>
+            <div class="dropdown-content">
+                <a href="admin.html">Admin</a>
+                <a href="logout.html">Logout</a>
+              </div>
+            </td>
+      </tr>
+    </table>
+  </header>
+
+  <section class="achievements">
+    <h2>Major Awards</h2>
+    <p>
+      Billie Eilish has achieved global recognition with numerous awards, including multiple Grammy Awards and an Academy Award. 
+      Her success at such a young age makes her one of the most influential artists of her generation.
+    </p>
+    <div>
+      <img src="albums/billie_grammy.jpeg.jpg" alt="Billie Eilish at the Grammys" class="award-img">
+      <img src="albums/billie_oscar.jpeg.jpg" alt="Billie Eilish with her Oscar" class="award-img">
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Billie Eilish Fan Portfolio</p>
+  </footer>
+
+  
+  <script>
+    document.getElementById('admin-link').addEventListener('click', function(event) {
+      const password = prompt("Please enter admin password:");
+      if(password !== "admin123") {  
+        alert("Incorrect password! Access denied.");
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+<script src="pass.js"></script>
+</html>

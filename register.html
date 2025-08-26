@@ -1,0 +1,239 @@
+<html>
+    <head><title>Register page</title></head>
+    <style>
+           header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+        body{
+            margin: 0%;
+            width: 100vw;
+            background-image: url(albums/backk.jpg);
+            background-size: cover;
+                background-position: center;
+                height: 100vh;
+                position: relative;
+                overflow-x: hidden;
+                overflow-y: scroll;
+                background-repeat: no-repeat;
+                background-attachment: scroll;
+                padding: 0 20px;
+            }
+         
+            
+           
+            
+            ul li a:hover{
+                opacity: 0.8;
+            }
+            fieldset.f{
+                margin-top: 100px;
+                border-radius: 25px;
+                position: relative;
+                max-width: 700px;   
+                width: 100%;
+                align-items: center;
+                justify-self: center;
+                background: #0c1a44b2;
+                padding: 60px;
+                box-sizing: border-box;
+            }
+            legend{
+                font-size: 30px;
+                color: #ace2eb74;
+                font-family: popping;
+            }
+            form{
+                margin-top: 2pt;
+                font-size: larger;
+                font-family: Arial;
+            }
+            div.input-box{
+                 width:auto;
+                 height: auto;
+                 outline: none;
+                margin-top: 11px;
+                color: #ffffff;
+                position: relative;
+
+            }
+            form.input-box input{
+             position: relative;
+             outline: none;
+             border: 1px solid #ddd;
+            }
+            button{
+                
+                cursor: pointer;
+            }
+            input.check{
+                cursor: pointer;
+            }
+            button.sb{ 
+            transition: background-color 0.4s ease,transfor 0.3s ease;
+            }
+            button.sb a{
+                text-decoration: none;
+                display: block;
+                line-height: 20px;
+                color: #000;
+                transition: 2s ease;
+            }
+            button:hover{
+                transition: background color 0.3s transition ;
+                color: opacity 0.9;
+            }
+             header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .logo {
+      font-size: 60px;
+      font-weight: bold;
+      color: white;
+    }
+              table.menu {
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-collapse: collapse;
+        background: none;
+        margin-right: 48px;
+        
+      }
+  
+      table.menu td {
+        padding: 0 15px;
+        background: transparent;
+      }
+  
+      table.menu a {
+        color: white; 
+        text-decoration: none; 
+        font-weight: bold;
+      }
+  
+      table.menu a:hover {
+        opacity: 0.7;
+      }
+  
+      table.menu a:active {
+        opacity: 0.4;
+      }
+     
+      .dropdown {
+  position: relative;
+}
+
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; 
+  right: 0;  
+  background-color: #111;
+  min-width: 120px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.dropdown-content a:hover {
+  background-color: #333;
+}
+
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+.menu i {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+  
+  
+  
+  
+    </style>
+    <link rel="stylesheet" href="css/all.css">
+    <body>
+                <script>
+                    function checkpass(event)
+                    {
+                        event.preventdefault();
+                        let pass= document.getElementById(password).value;
+                        let con= document.getElementById(confirm_password).value;
+                        if(pass.length!=0){
+                        if(pass!==con){
+                            message.textcontent="Your Password Do Not Match";
+                            messag.style.background= "#1dcd59";
+                            return false;
+                        }
+                        else{
+                            alert("registration successful" )
+                            document.getElementById("registerForm").submit();
+                            window.location.href="index.html";
+                            return true;
+                        }
+                       }
+                       else{
+                        alert("password can't be empty!");
+                        message.textcontent="";
+                       }
+                    }
+                </script>
+
+       <header>
+  <h1 class="logo">Billie Eilish</h1>
+  <table class="menu">
+    <tr>
+      <td><a href="index.html">Home</a></td>
+      <td><a href="ABOUT.html">About</a></td>
+      <td><a href="test table.html">Albums</a></td>
+      <td><a href="achievements.html">Achievements</a></td>
+      <td><a href="login.html">Login/Register</a></td>
+      <td class="dropdown">
+        <a href=""><i class="fa-regular fa-circle-user"></i></a>
+        <div class="dropdown-content">
+          <a href="admin.html">Admin</a>
+          <a href="logout.html">Logout</a>
+        </div>
+      </td>
+    </tr>
+  </table>
+</header>
+
+        <fieldset class="f">
+            <legend>YOUR INFORMATION</legend>
+            <form  id="registerForm" onsubmit="return checkpass(event)">
+                <div class="input-box">
+
+                    <label>Full Name:</label><input type="text" placeholder="Enter full name" required/><br><br>
+                    <label>Username:</label><input type="text" placeholder="Enter Username" required/><br><br>
+                    <label>Email Address:</label><input type="email" placeholder="Email" required/><br><br>
+                    <label>Password:</label><input type="password" id="password" placeholder="Password" required/><br><br>
+                    <label>Confirm Password:</label><input type="confirm_password" id="confirm_password" placeholder="confirm_password" required/><br><br>
+                    <input class="check" type="checkbox" name="terms"required>I agree to terms & conditions<br><br>
+                    <button class="sb" type="submit" ><a href="index.html">REGISTER</a></button>
+                </div> 
+            </form>
+    </fieldset>
+    </body>
+    <footer>
+    </footer>
+</html>

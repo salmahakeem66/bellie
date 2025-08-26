@@ -1,0 +1,271 @@
+<html>
+<head>
+  <title>Admin Page</title>
+  <style>
+    /* ===== BODY ===== */
+    body{
+      background:#111;
+      color:#eee;
+      font-family:Arial;
+      text-align:center;
+      margin:0;
+      padding:0;
+    }
+
+    /* ===== HEADER + MENU ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .logo {
+      font-size: 40px;
+      font-weight: bold;
+      color: white;
+    }
+
+    table.menu {
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-collapse: collapse;
+    }
+
+    table.menu td {
+      padding: 0 15px;
+      border: none;
+      background: transparent;
+    }
+
+    table.menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    table.menu a:hover {
+      opacity: 0.7;
+    }
+
+    table.menu a:active {
+      opacity: 0.4;
+    }
+
+    /* ===== PAGE BOXES ===== */
+    .box{
+      width:400px;
+      margin:20px auto;
+      padding:20px;
+      background:#222;
+      border-radius:8px;
+    }
+
+    input,button{
+      width:90%;
+      padding:10px;
+      margin:5px 0;
+    }
+
+    input{
+      background:#333;
+      color:#fff;
+      border:none;
+      border-radius:4px;
+    }
+
+    button{
+      background:#0f0;
+      border:none;
+      border-radius:4px;
+      cursor:pointer;
+    }
+
+    ul{
+      list-style:none;
+      padding:0;
+    }
+
+    li{
+      margin:5px 0;
+      background:#333;
+      padding:8px;
+      border-radius:4px;
+    }
+
+    .edit{background:#ff0;color:#000;margin-left:5px;}
+    .delete{background:#f00;color:#fff;margin-left:5px;}
+    .dropdown {
+  position: relative;
+}
+
+/* Hidden by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* just under the icon */
+  right: 0;  /* align to right */
+  background-color: #111;
+  min-width: 120px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+/* Dropdown items */
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.dropdown-content a:hover {
+  background-color: #333;
+}
+
+/* Show on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Style the user icon */
+.menu i {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+  </style>
+  <link rel="stylesheet" href="css/all.css">
+</head>
+<body>
+
+  <!-- HEADER + MENU -->
+  <header>
+    <div class="logo">Billie Eilish</div>
+    <table class="menu">
+      <tr>
+        <td><a href="index.html">Home</a></td>
+        <td><a href="ABOUT.html">About</a></td>
+        <td><a href="test table.html">Albums</a></td>
+        <td><a href="achievements.html">Achievements</a></td>
+        <td><a href="login.html">Login/Register</a></td>
+        
+        <td class="dropdown">
+            <a href=""> <i class="fa-regular fa-circle-user"></i></a>
+            <div class="dropdown-content">
+                <a href="admin.html">Admin</a>
+                <a href="logout.html">Logout</a>
+              </div>
+            </td>
+      </tr>
+    </table>
+  </header>
+
+  <h1>Admin Page</h1>
+
+  <!-- Albums Management -->
+  <div class="box">
+    <h2>[ Albums Management ]</h2>
+    <input id="albumInput" placeholder="Album name">
+    <button onclick="addAlbum()">Add Album</button>
+    <ul id="albumList"></ul>
+  </div>
+
+  <!-- Achievements Management -->
+  <div class="box">
+    <h2>[ Achievements Management ]</h2>
+    <input id="achInput" placeholder="Achievement">
+    <button onclick="addAch()">Add Achievement</button>
+    <ul id="achList"></ul>
+  </div>
+
+  <!-- Users -->
+  <div class="box">
+    <h2>[ Users ]</h2>
+    <button onclick="viewUsers()">View All Users</button>
+    <ul id="userList"></ul>
+  </div>
+
+  <!-- Settings -->
+  <div class="box">
+    <h2>[ Settings ]</h2>
+    <button onclick="changePassword()">Change Password</button><br>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+<script>
+  // ===== Admin Link Protection =====
+  document.getElementById('admin-link').addEventListener('click', function(event) {
+    const password = prompt("Please enter admin password:");
+    if(password !== "admin123"){  
+      alert("Incorrect password! Access denied.");
+      event.preventDefault();
+    }
+  });
+
+  /* ===== ALBUMS ===== */
+  function addAlbum(){
+    let name=document.getElementById("albumInput").value.trim();
+    if(name==="") return;
+    let li=document.createElement("li");
+    li.innerHTML=name+
+      " <button class='edit' onclick='editItem(this)'>Edit</button>"+
+      " <button class='delete' onclick='deleteItem(this)'>Delete</button>";
+    document.getElementById("albumList").appendChild(li);
+    document.getElementById("albumInput").value="";
+  }
+
+  /* ===== ACHIEVEMENTS ===== */
+  function addAch(){
+    let name=document.getElementById("achInput").value.trim();
+    if(name==="") return;
+    let li=document.createElement("li");
+    li.innerHTML=name+
+      " <button class='edit' onclick='editItem(this)'>Edit</button>"+
+      " <button class='delete' onclick='deleteItem(this)'>Delete</button>";
+    document.getElementById("achList").appendChild(li);
+    document.getElementById("achInput").value="";
+  }
+
+  /* ===== USERS ===== */
+  function viewUsers(){
+    let users=["User1","User2","User3"];
+    let list=document.getElementById("userList");
+    list.innerHTML="";
+    users.forEach(u=>{
+      let li=document.createElement("li");
+      li.innerHTML=u+" <button class='delete' onclick='deleteItem(this)'>Remove</button>";
+      list.appendChild(li);
+    });
+  }
+
+  /* ===== COMMON FUNCTIONS ===== */
+  function editItem(btn){
+    let newName=prompt("Edit:", btn.parentElement.firstChild.textContent.trim());
+    if(newName) btn.parentElement.firstChild.textContent=newName+" ";
+  }
+
+  function deleteItem(btn){
+    btn.parentElement.remove();
+  }
+
+  /* ===== SETTINGS ===== */
+  function changePassword(){
+    let newPass=prompt("Enter new password:");
+    if(newPass) alert("Password changed to: "+newPass);
+  }
+
+  function logout(){
+    alert("Logged out!");
+  }
+</script>
+
+</body>
+<script src="pass.js"></script>
+<footer>
+    <p>© 2025 Billie Eilish Fan Portfolio</p>
+  </footer>
+</html>

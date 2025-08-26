@@ -1,0 +1,208 @@
+<html>
+  <head>
+    <title>Billie Eilish</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+       
+        color: white;
+        background: url("albums/backk.jpg") no-repeat center center fixed;
+      background-size: cover;
+      }
+
+      header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .logo {
+        font-size: 60px;
+        font-weight: bold;
+        color: white;
+      }
+
+     
+      table.menu {
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-collapse: collapse;
+      }
+
+      table.menu td {
+        padding: 0 15px;
+        border: none;
+        background: transparent;
+      }
+
+      table.menu a {
+        color: white; 
+        text-decoration: none; 
+        font-weight: bold;
+      }
+
+      table.menu a:hover {
+        opacity: 0.7;
+      }
+
+      table.menu a:active {
+        opacity: 0.4;
+      }
+
+      .album-name {
+        font-size: 50px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 50px;
+        margin-bottom: 40px;
+        color: white;
+      }
+
+      .albums-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        padding: 20px;
+      }
+
+      .album {
+        text-align: center;
+        width: 280px;
+      }
+
+      .album img {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      .album a {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 18px;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .album a:hover {
+        text-decoration: underline;
+        opacity: 0.8;
+      }
+      .album a:active {
+        opacity: 0.4;
+      }
+     
+.dropdown {
+  position: relative;
+}
+
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; 
+  right: 0;  
+  background-color: #111;
+  min-width: 120px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.dropdown-content a:hover {
+  background-color: #333;
+}
+
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+
+.menu i {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+     
+    </style>
+    <link rel="stylesheet" href="css/all.css">
+  </head>
+
+  <body>
+    <header>
+       <script>
+  if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href = "login.html";
+  }
+</script> 
+      <h1 class="logo">Billie Eilish</h1>
+      
+      <table class="menu">
+        <tr>
+            <td><a href="index.html">Home</a></td>
+        <td><a href="ABOUT.html">About</a></td>
+        <td><a href="test table.html">Albums</a></td>
+        <td><a href="achievements.html">Achievements</a></td>
+        <td><a href="login.html">Login/Register</a></td>
+        
+        <td class="dropdown">
+            <a href=""> <i class="fa-regular fa-circle-user"></i></a>
+            <div class="dropdown-content">
+                <a href="admin.html">Admin</a>
+                <a href="logout.html">Logout</a>
+              </div>
+            </td>
+        </tr>
+      </table>
+    </header>
+
+    <h2 class="album-name">ALBUMS</h2>
+
+    <div class="albums-container">
+      <div class="album">
+        <img src="albums/WHEN WE ALL FALL ASLEEP, WHERE DO WE GO_.jpg" alt="WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?">
+        <a href="when we fall asleep.html">WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?</a>
+      </div>
+
+      <div class="album">
+        <img src="albums/HIT ME HARD AND SOFT.jpg" alt="HIT ME HARD AND SOFT">
+        <a href="test.html">HIT ME HARD AND SOFT</a>
+      </div>
+
+      <div class="album">
+        <img src="albums/Happier Than Ever (1).jpg" alt="Happier Than Ever">
+        <a href="happier than ever.html">Happier Than Ever</a>
+      </div>
+
+      <div class="album">
+        <img src="albums/The 30th.jpg" alt="The 30th">
+        <a href="Guitar songs .html">Guitar songs</a>
+      </div>
+
+      <div class="album">
+        <img src="albums/★.jpg" alt="Don't Smile at Me">
+        <a href="don't smile.html">Don't Smile at Me</a>
+      </div>
+    </div>
+    <script src="pass.js"></script>
+    <footer>
+        <p>© 2025 Billie Eilish Fan Portfolio</p>
+      </footer>
+  </body>
+</html>

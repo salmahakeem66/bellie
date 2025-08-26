@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("albums/backk.jpg") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+  
+  
+
+  
+    .box {
+      width: 300px;
+      margin: 0 auto;
+      padding: 20px;
+      background: rgba(34,34,34,0.85); 
+      border-radius: 8px;
+      position: relative;
+      top: 50px;
+    }
+
+    input, button {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    input {
+      background: #333;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+    }
+
+    button {
+      background: #0f0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .register-btn {
+      background: #09f;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: red;
+    }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: white;
+      }
+
+      header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .logo {
+        font-size: 60px;
+        font-weight: bold;
+        color: white;
+      }
+
+     
+      table.menu {
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-collapse: collapse;
+      }
+
+      table.menu td {
+        padding: 0 15px;
+        border: none;
+        background: transparent;
+      }
+
+      table.menu a {
+        color: white; 
+        text-decoration: none; 
+        font-weight: bold;
+      }
+
+      table.menu a:hover {
+        opacity: 0.7;
+      }
+
+      table.menu a:active {
+        opacity: 0.4;
+      }
+
+      .album-name {
+        font-size: 50px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 50px;
+        margin-bottom: 40px;
+        color: white;
+      }
+
+      .albums-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        padding: 20px;
+      }
+
+      .album {
+        text-align: center;
+        width: 280px;
+      }
+
+      .album img {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      .album a {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 18px;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .album a:hover {
+        text-decoration: underline;
+        opacity: 0.8;
+      }
+      .album a:active {
+        opacity: 0.4;
+      }
+      
+.dropdown {
+  position: relative;
+}
+
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; 
+  right: 0;  
+  background-color: #111;
+  min-width: 120px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.dropdown-content a:hover {
+  background-color: #333;
+}
+
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+
+.menu i {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+  </style>
+   <link rel="stylesheet" href="css/all.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">Billie Eilish</h1>
+       
+        <table class="menu">
+          <tr>
+              <td><a href="index.html">Home</a></td>
+          <td><a href="ABOUT.html">About</a></td>
+          <td><a href="test table.html">Albums</a></td>
+          <td><a href="achievements.html">Achievements</a></td>
+          <td><a href="login.html">Login/Register</a></td>
+          
+          <td class="dropdown">
+              <a href=""> <i class="fa-regular fa-circle-user"></i></a>
+              <div class="dropdown-content">
+                  <a href="admin.html">Admin</a>
+                  <a href="logout.html">Logout</a>
+                </div>
+              </td>
+          </tr>
+        </table>
+      </header>
+  
+
+  <div class="box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p id="errorMsg" class="error"></p>
+    </form>
+
+    <p>Don’t have an account?</p>
+    <button class="register-btn" onclick="register()">Register</button>
+  </div>
+
+
+    <script>
+  document.getElementById("loginForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    
+    if(email === "admin@billie.com" && pass === "12345"){
+     
+      localStorage.setItem("loggedIn", "true");
+     
+      localStorage.setItem("role", "admin");
+
+      
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("errorMsg").textContent = "Wrong email or password!";
+    }
+  });
+
+  function register(){
+    alert("Redirecting to Register Page...");
+    
+  }
+  function register(){
+  window.location.href = "register.html"; 
+}
+
+</script>
+  
+
+</body>
+<script src="pass.js"></script>
+</html>
